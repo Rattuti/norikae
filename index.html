@@ -773,12 +773,14 @@
   }
 
   function notionCreateHorizonItem(item) {
+    setHorizonSyncStatus("追加内容をNotionに同期しています…");
     notionCreatePage(NOTION_HORIZON_DATA_SOURCE_ID, horizonItemToNotionProps(item)).then(function (res) {
       var id = firstCreatedPageId(res);
       if (id) {
         item.id = id;
         item.notionId = id;
       }
+      setHorizonSyncStatus("Notionと同期中(他の端末からも同じデータが見えます)");
     }).catch(function (err) {
       reportHorizonSyncFailure("「" + item.content + "」", "追加", err);
     });
@@ -867,12 +869,14 @@
   }
 
   function notionCreateScore(score) {
+    setMatrixSyncStatus("追加内容をNotionに同期しています…");
     notionCreatePage(NOTION_SCORE_DATA_SOURCE_ID, scoreToNotionProps(score)).then(function (res) {
       var id = firstCreatedPageId(res);
       if (id) {
         score.id = id;
         score.notionId = id;
       }
+      setMatrixSyncStatus("Notionと同期中(他の端末からも同じデータが見えます)");
     }).catch(function (err) {
       reportMatrixSyncFailure(scoreTitle(score.candidate, score.criterion), "追加", err);
     });
