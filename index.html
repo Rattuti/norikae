@@ -215,8 +215,12 @@
   .job-stage-badge { display: none; font-size: var(--fs-xs); color: #fff; padding: 2px 8px; border-radius: 999px; white-space: nowrap; }
   .board-filter { display: inline-flex; align-items: center; gap: 6px; margin-bottom: 12px; font-size: var(--fs-s); color: var(--muted); cursor: pointer; }
   .job-focus-badge { padding: 1px 7px; border-radius: 999px; font-size: var(--fs-xs); font-weight: 700; color: #fff; background: var(--accent-dark); }
-  .job-desire-empty { color: var(--muted); font-size: var(--fs-xs); letter-spacing: 0; }
+  /* .job-desire-empty は.job-desireと同じ要素に併用され、同じプロパティ
+     (color/font-size/letter-spacing)を上書きする想定のため、CSS優先順位の
+     都合で.job-desireより後ろに置く(前後が逆だと、同じ詳細度のルールでは
+     後に書かれた方が勝つため、空状態の見た目が一切反映されなかった)。 */
   .job-desire { font-size: var(--fs-s); color: var(--accent-dark); white-space: nowrap; letter-spacing: 1px; }
+  .job-desire-empty { color: var(--muted); font-size: var(--fs-xs); letter-spacing: 0; }
   .job-card-sub { display: flex; gap: 8px; margin-top: 6px; font-size: var(--fs-s); color: var(--muted); flex-wrap: wrap; }
   .industry-tag { background: var(--panel); border: 1px solid var(--border); border-radius: 999px; padding: 1px 9px; }
   .job-tag-badge { font-size: var(--fs-xs); color: var(--danger); border: 1px solid var(--danger); border-radius: 999px; padding: 1px 9px; white-space: nowrap; }
