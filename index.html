@@ -171,7 +171,10 @@
   .na-item.urgency-soon { background: #fbf1de; border-color: var(--warn); }
   .na-main { display: flex; align-items: center; gap: 8px; flex: 1 1 160px; min-width: 0; }
   .na-company { font-weight: 700; font-size: var(--fs-m); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
-  .na-stage-badge { font-size: var(--fs-xs); color: #fff; padding: 2px 9px; border-radius: 999px; white-space: nowrap; }
+  /* 背景はSTAGE_METAの8色のいずれかで、白文字だと大半がWCAG AA(4.5:1)未達
+     (実測2.53〜4.34:1)だったため、黒文字に変える(全8色で4.84:1以上)。
+     背景色自体は路線図の配色のため変更しない。 */
+  .na-stage-badge { font-size: var(--fs-xs); color: #000; padding: 2px 9px; border-radius: 999px; white-space: nowrap; }
   .na-action { font-size: var(--fs-s); color: var(--text); flex: 2 1 220px; }
   .na-deadline { font-size: var(--fs-s); color: var(--muted); white-space: nowrap; }
   .na-done-when { flex-basis: 100%; font-size: var(--fs-s); color: var(--muted); }
@@ -212,7 +215,8 @@
   .job-card { background: var(--bg); border: 1px solid var(--border); border-radius: 8px; padding: 10px 12px; }
   .job-card-head { display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap; }
   .job-company { font-weight: 700; font-size: var(--fs-m); }
-  .job-stage-badge { display: none; font-size: var(--fs-xs); color: #fff; padding: 2px 8px; border-radius: 999px; white-space: nowrap; }
+  /* .na-stage-badgeと同じ理由(背景8色のうち大半が白文字でWCAG AA未達)で黒文字にする */
+  .job-stage-badge { display: none; font-size: var(--fs-xs); color: #000; padding: 2px 8px; border-radius: 999px; white-space: nowrap; }
   .board-filter { display: inline-flex; align-items: center; gap: 6px; margin-bottom: 12px; font-size: var(--fs-s); color: var(--muted); cursor: pointer; }
   .job-focus-badge { padding: 1px 7px; border-radius: 999px; font-size: var(--fs-xs); font-weight: 700; color: #fff; background: var(--accent-dark); }
   /* .job-desire-empty は.job-desireと同じ要素に併用され、同じプロパティ
